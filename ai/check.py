@@ -45,7 +45,7 @@ def parse_model(source):
                 if dep_id in required:
                     errors.append("Duplicate dependency: " + dep_id)
                 required[dep_id] = (consumer, interface)
-            elif re.match(r'^\w+\s+[-.]+\s*[<>]?', line):
+            elif re.match(r'^\w+\s*[<>=.\-]+', line):
                 errors.append("Unexpected diagram edge: " + line)
     if scope:
         errors.append("Unclosed system or backend boundary")
