@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1265" viewBox="0 0 1480 1265">
+<title>Бібліотечна система — компонентна модель</title>
+<desc>Rendered from component.puml by the local component renderer.</desc>
+<rect width="1480" height="1265" fill="white"/>
+<text x="740.0" y="27" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#252525">Бібліотечна система — компонентна модель</text>
+<rect x="45" y="175" width="1070" height="985" fill="#ffffff" stroke="#444444" stroke-width="1.7"/>
+<text x="58" y="192" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#252525">Бібліотечна система</text>
+<rect x="75" y="433" width="1010" height="517" fill="#ffffff" stroke="#777777" stroke-width="1.2"/>
+<text x="88" y="450" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#252525">Backend (один застосунок)</text>
+<polyline points="575,240 575,273.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="575,400 575,477.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="985,625 985,671.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="200,625 200,671.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="455,625 455,671.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="710,625 710,671.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="455,837 455,872.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="455,1018 455,1054.0" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1185,700 1281.0,700" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="330,153 567,222" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="558.2585807353084,224.1418658312042 567,222 560.7743801463336,215.50064176724854" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="422" y="162" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D01</text>
+<polyline points="575,153 575,220" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="570.5,212.20577136594005 575,220 579.5,212.20577136594005" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="592" y="185" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D02</text>
+<polyline points="820,153 583,222" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="589.2256198536664,215.50064176724857 583,222 591.7414192646916,224.1418658312042" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="734" y="162" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D03</text>
+<polyline points="575,333 575,380" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="570.5,372.20577136594005 575,380 579.5,372.20577136594005" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="596" y="354" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D04</text>
+<polyline points="645,539 645,562 985,562 985,605" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="980.5,597.2057713659401 985,605 989.5,597.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1004" y="581" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D05</text>
+<polyline points="505,539 505,562 200,562 200,605" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="195.5,597.2057713659401 200,605 204.5,597.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="220" y="581" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D06</text>
+<polyline points="540,539 540,582 455,582 455,605" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="450.5,597.2057713659401 455,605 459.5,597.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="477" y="596" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D07</text>
+<polyline points="610,539 610,582 710,582 710,605" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="705.5,597.2057713659401 710,605 714.5,597.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="731" y="596" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D08</text>
+<polyline points="200,729 200,790 445,790 445,827" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="440.5,819.2057713659401 445,827 449.5,819.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="221" y="759" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D09</text>
+<polyline points="455,729 455,817" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="450.5,809.2057713659401 455,817 459.5,809.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="476" y="758" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D10</text>
+<polyline points="710,729 710,790 465,790 465,827" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="460.5,819.2057713659401 465,827 469.5,819.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="731" y="759" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D11</text>
+<polyline points="455,932 455,998" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="450.5,990.2057713659401 455,998 459.5,990.2057713659401" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="476" y="967" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D12</text>
+<polyline points="1077,700 1165,700" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="1157.20577136594,704.5 1165,700 1157.20577136594,695.5" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="1128" y="685" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#252525">D13</text>
+<ellipse cx="330" cy="67" rx="11" ry="11" fill="#ffffff" stroke="#252525" stroke-width="1.2"/>
+<polyline points="330,78 330,107" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="308,91 352,91" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="314,125 330,107 346,125" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="330" y="139" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">Читач</text>
+<ellipse cx="575" cy="67" rx="11" ry="11" fill="#ffffff" stroke="#252525" stroke-width="1.2"/>
+<polyline points="575,78 575,107" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="553,91 597,91" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="559,125 575,107 591,125" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="575" y="139" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">Бібліотекар</text>
+<ellipse cx="820" cy="67" rx="11" ry="11" fill="#ffffff" stroke="#252525" stroke-width="1.2"/>
+<polyline points="820,78 820,107" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="798,91 842,91" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="804,125 820,107 836,125" fill="none" stroke="#252525" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="820" y="139" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">Каталогізатор</text>
+<ellipse cx="575" cy="230" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="589" y="230" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">IUserUI</text>
+<ellipse cx="575" cy="390" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="589" y="390" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">ILibraryAPI</text>
+<ellipse cx="200" cy="615" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="214" y="615" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">ICatalog</text>
+<ellipse cx="455" cy="615" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="469" y="615" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">IMembers</text>
+<ellipse cx="710" cy="615" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="724" y="615" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">ILoans</text>
+<ellipse cx="985" cy="615" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="971" y="615" text-anchor="end" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">IAuthorization</text>
+<ellipse cx="455" cy="827" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="469" y="827" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">ILibraryData</text>
+<ellipse cx="455" cy="1008" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="469" y="1008" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">IStorage</text>
+<ellipse cx="1175" cy="700" rx="10" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.5"/>
+<text x="1175" y="676" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">IIdentity</text>
+<rect x="423.0" y="273.0" width="304" height="60" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="700.0" y="280.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="696.0" y="283.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="696.0" y="291.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="567" y="292.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">UI</text>
+<text x="567" y="313.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">Каталог, форми працівників</text>
+<rect x="445.0" y="477.0" width="260" height="62" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="678.0" y="484.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="674.0" y="487.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="674.0" y="495.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="567" y="508.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">API / LoanController</text>
+<rect x="94.0" y="671.0" width="212" height="58" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="279.0" y="678.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="275.0" y="681.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="275.0" y="689.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="192" y="700.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">CatalogService</text>
+<rect x="349.0" y="671.0" width="212" height="58" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="534.0" y="678.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="530.0" y="681.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="530.0" y="689.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="447" y="700.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">MemberService</text>
+<rect x="604.0" y="671.0" width="212" height="58" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="789.0" y="678.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="785.0" y="681.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="785.0" y="689.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="702" y="700.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">LoanService</text>
+<rect x="893.0" y="671.0" width="184" height="58" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="1050.0" y="678.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="1046.0" y="681.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="1046.0" y="689.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="977" y="700.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">AccessGuard</text>
+<rect x="340.0" y="872.0" width="230" height="60" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="543.0" y="879.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="539.0" y="882.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="539.0" y="890.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="447" y="902.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#252525">Data Access</text>
+<ellipse cx="455" cy="1124.0" rx="147.5" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.2"/>
+<rect x="307.5" y="1064.0" width="295" height="60" fill="#ffffff" stroke="#ffffff" stroke-width="1.2"/>
+<polyline points="307.5,1064.0 307.5,1124.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="602.5,1064.0 602.5,1124.0" fill="none" stroke="#555555" stroke-width="1.4" stroke-linejoin="round"/>
+<ellipse cx="455" cy="1064.0" rx="147.5" ry="10" fill="#ffffff" stroke="#252525" stroke-width="1.2"/>
+<text x="455" y="1081.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#252525">LibraryDB</text>
+<text x="455" y="1100.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#252525">Book, Author, Copy,</text>
+<text x="455" y="1119.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#252525">Member, Loan</text>
+<rect x="1281.0" y="669.0" width="178" height="62" fill="#ffffff" stroke="#555555" stroke-width="1.4"/>
+<rect x="1432.0" y="676.0" width="18" height="19" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="1428.0" y="679.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<rect x="1428.0" y="687.0" width="9" height="5" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="1365" y="687" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="12" font-weight="normal" fill="#252525">«external»</text>
+<text x="1365" y="709.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">Identity Provider</text>
+<polyline points="727,303 766,303" fill="none" stroke="#555555" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="766" y="259" width="324" height="88" fill="#ffffff" stroke="#777777" stroke-width="1.0"/>
+<text x="783" y="279" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">Після успішної видачі:</text>
+<text x="783" y="302" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">підтвердження та оновлення</text>
+<text x="783" y="325" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#252525">доступності через ILibraryAPI.</text>
+<text x="57" y="1185" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#252525">Суцільна лінія: provided (компонент надає інтерфейс)</text>
+<text x="57" y="1209" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#252525">Пунктирна стрілка: required (залежність від інтерфейсу)</text>
+<text x="57" y="1233" text-anchor="start" dominant-baseline="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#252525">D01–D13: трасування в ai/audit.md</text>
+</svg>

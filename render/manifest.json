@@ -1,0 +1,6 @@
+{
+  "renderer": "Local source-based component renderer (Pillow/SVG)",
+  "source_sha256": "03e7ab1fea407944368aa32f3f3a7ce87e5ddcff00960b0bf3ca4e7eb609b3d0",
+  "svg_sha256": "6d68fa5a89ddfee4bb56c0b5c0f497bc3d83cacb67266c4aa8268f92381b845a",
+  "png_sha256": "efb8328f6bc53601740610730958259c3613c5e5d42e95e2b2650a3fe6f6126e"
+}

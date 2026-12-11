@@ -1,0 +1,83 @@
+name: Render and check component diagram
+
+on:
+  push:
+    paths:
+      - 'component.puml'
+      - 'spec.md'
+      - 'DEFENSE.md'
+      - 'README.md'
+      - 'ai/**'
+      - 'adr/**'
+      - '.github/workflows/render-diagram.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up PlantUML and Graphviz
+        run: |
+          curl -fsSL --retry 3 -o /tmp/plantuml.jar https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar
+          if ! command -v dot >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y graphviz
+          fi
+      - name: Verify source and render
+        run: |
+          python3 ai/check.py --source-only
+          java -jar /tmp/plantuml.jar -charset UTF-8 --check-syntax component.puml
+          java -jar /tmp/plantuml.jar -charset UTF-8 -tsvg -o render component.puml
+          java -jar /tmp/plantuml.jar -charset UTF-8 -tpng -o render component.puml
+          python3 ai/check.py --record-render "PlantUML 1.2026.10"
+          python3 ai/check.py
+      - name: Commit official renders
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add render/component.svg render/component.png render/manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate component diagram with official PlantUML"
+            git push
+          fi
+
+  check-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up PlantUML and Graphviz
+        run: |
+          curl -fsSL --retry 3 -o /tmp/plantuml.jar https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar
+          if ! command -v dot >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y graphviz
+          fi
+      - name: Verify committed render and regenerate
+        run: |
+          python3 ai/check.py
+          python3 -c 'import json; assert json.load(open("render/manifest.json"))["renderer"] == "PlantUML 1.2026.10"'
+          java -jar /tmp/plantuml.jar -charset UTF-8 --check-syntax component.puml
+          mkdir -p /tmp/lab5-render
+          java -jar /tmp/plantuml.jar -charset UTF-8 -tsvg -o /tmp/lab5-render component.puml
+          python3 ai/check.py --compare-svg /tmp/lab5-render/component.svg

@@ -1,0 +1,74 @@
+@startuml
+title Бібліотечна система — компонентна модель
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+
+actor "Читач" as Reader
+actor "Бібліотекар" as Librarian
+actor "Каталогізатор" as Cataloger
+
+component "Identity Provider" as IdentityProvider <<external>>
+interface "IIdentity" as IIdentity
+
+rectangle "Бібліотечна система" as System {
+  interface "IUserUI" as IUserUI
+  component "UI\nКаталог, форми працівників" as UI
+  interface "ILibraryAPI" as ILibraryAPI
+
+  package "Backend (один застосунок)" as Backend {
+    component "API / LoanController" as API
+    interface "IAuthorization" as IAuthorization
+    interface "ICatalog" as ICatalog
+    interface "IMembers" as IMembers
+    interface "ILoans" as ILoans
+
+    component "AccessGuard" as AccessGuard
+    component "CatalogService" as CatalogService
+    component "MemberService" as MemberService
+    component "LoanService" as LoanService
+
+    interface "ILibraryData" as ILibraryData
+    component "Data Access" as DataAccess
+  }
+
+  interface "IStorage" as IStorage
+  database "LibraryDB\nBook, Author, Copy,\nMember, Loan" as LibraryDB
+}
+
+IUserUI -- UI
+ILibraryAPI -- API
+IAuthorization -- AccessGuard
+ICatalog -- CatalogService
+IMembers -- MemberService
+ILoans -- LoanService
+ILibraryData -- DataAccess
+IStorage -- LibraryDB
+IIdentity -- IdentityProvider
+
+Reader ..> IUserUI : D01
+Librarian ..> IUserUI : D02
+Cataloger ..> IUserUI : D03
+UI ..> ILibraryAPI : D04
+API ..> IAuthorization : D05
+API ..> ICatalog : D06
+API ..> IMembers : D07
+API ..> ILoans : D08
+CatalogService ..> ILibraryData : D09
+MemberService ..> ILibraryData : D10
+LoanService ..> ILibraryData : D11
+DataAccess ..> IStorage : D12
+AccessGuard ..> IIdentity : D13
+
+note right of UI
+  Після успішної видачі:
+  підтвердження та оновлення
+  доступності через ILibraryAPI.
+end note
+
+legend bottom
+  Суцільна лінія: provided (компонент надає інтерфейс)
+  Пунктирна стрілка: required (залежність від інтерфейсу)
+  D01–D13: трасування в ai/audit.md
+endlegend
+@enduml
