@@ -175,6 +175,7 @@ def main():
     for interface in providers:
         if not re.search(r"(?m)^\| " + interface + r" \|", spec):
             problems.append("Interface contract missing in spec: " + interface)
+
         rows = {}
     for line in audit.splitlines():
         if not line.lstrip().startswith("|"):
@@ -255,6 +256,23 @@ def main():
         check_png(render_dir / "component.png", problems)
         if args.compare_svg:
             check_svg(args.compare_svg, nodes, deps, problems)
+
+            try:
+                committed_svg = ET.canonicalize(
+                    from_file=render_dir / "component.svg",
+                    strip_text=True
+                )
+
+                fresh_svg = ET.canonicalize(
+                    from_file=args.compare_svg,
+                    strip_text=True
+                )
+
+                if committed_svg != fresh_svg:
+                    problems.append("Committed SVG differs from fresh render")
+
+            except (OSError, ET.ParseError) as err:
+                problems.append(f"Cannot compare SVG structures: {err}")
         if not problems and args.record_render:
             data = manifest_data(args.record_render, render_dir)
             (render_dir / "manifest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
