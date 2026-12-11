@@ -175,12 +175,35 @@ def main():
     for interface in providers:
         if not re.search(r"(?m)^\| " + interface + r" \|", spec):
             problems.append("Interface contract missing in spec: " + interface)
-    rows = dict(re.findall(r"(?m)^\|\s*(D\d\d)\s*\|\s*([^\n|]+)\|", audit))
+        rows = {}
+    for line in audit.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+
+        cells = [cell.strip().replace("`", "") for cell in line.strip().strip("|").split("|")]
+
+        if not cells or not re.fullmatch(r"D\d\d", cells[0]):
+            continue
+
+        dep_id = cells[0]
+
+        if dep_id in rows:
+            problems.append("Duplicate audit dependency: " + dep_id)
+            continue
+
+        if len(cells) < 3 or not cells[1] or not cells[2]:
+            problems.append("Incomplete audit dependency: " + dep_id)
+            continue
+
+        rows[dep_id] = (cells[1], cells[2])
+
     if set(rows) != set(deps):
         problems.append("Audit dependency IDs do not match diagram")
+
     for dep_id, (consumer, interface) in deps.items():
-        expected_row = f"{consumer} → {interface}"
-        if rows.get(dep_id, "").strip().replace(chr(96), "") != expected_row:
+        expected_row = (f"{consumer} → {interface}", providers[interface])
+
+        if rows.get(dep_id) != expected_row:
             problems.append("Audit dependency mismatch: " + dep_id)
     for prefix, count in (("UC", 10), ("FR", 16), ("S", 8)):
         for i in range(1, count + 1):
