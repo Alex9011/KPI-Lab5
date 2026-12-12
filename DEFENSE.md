@@ -48,6 +48,6 @@
 
 ## Здача
 
-GitHub PR: буде додано після створення.
+GitHub PR: https://github.com/Alex9011/KPI-Lab5/pull/1
 
 DEFENSE - цей документ.
