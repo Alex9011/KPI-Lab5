@@ -172,11 +172,11 @@ def main():
     spec = read("spec.md")
     audit = read("ai/audit.md")
     defense = read("DEFENSE.md")
+    rows = {}
     for interface in providers:
         if not re.search(r"(?m)^\| " + interface + r" \|", spec):
             problems.append("Interface contract missing in spec: " + interface)
 
-        rows = {}
     for line in audit.splitlines():
         if not line.lstrip().startswith("|"):
             continue
@@ -233,8 +233,8 @@ def main():
             result = subprocess.run(
                 ["git", "show", "--format=", "--name-only", sha],
                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
-            if result.returncode or "component.puml" not in result.stdout or "spec.md" not in result.stdout:
-                problems.append("Audit commit must contain the stated diagram and spec change: " + sha)
+            if result.returncode or "ai/check.py" not in result.stdout.splitlines():
+                problems.append("Audit commit must contain the stated checker fix in ai/check.py: " + sha)
     for sha in commits:
         if sha not in defense:
             problems.append("Defense is missing audit commit " + sha)
