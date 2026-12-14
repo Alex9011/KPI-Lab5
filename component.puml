@@ -16,7 +16,9 @@ rectangle "Бібліотечна система" as System {
   component "UI\nКаталог, форми працівників" as UI
   interface "ILibraryAPI" as ILibraryAPI
 
-  package "Backend (один застосунок)" as Backend {
+  component "Backend (один застосунок)" as Backend {
+    portin "HTTP in" as HttpIn
+    portout "Identity out" as IdentityOut
     component "API / LoanController" as API
     interface "IAuthorization" as IAuthorization
     interface "ICatalog" as ICatalog
@@ -37,7 +39,8 @@ rectangle "Бібліотечна система" as System {
 }
 
 IUserUI -- UI
-ILibraryAPI -- API
+ILibraryAPI -- HttpIn
+HttpIn -- API : <<delegate>>
 IAuthorization -- AccessGuard
 ICatalog -- CatalogService
 IMembers -- MemberService
@@ -58,7 +61,13 @@ CatalogService ..> ILibraryData : D09
 MemberService ..> ILibraryData : D10
 LoanService ..> ILibraryData : D11
 DataAccess ..> IStorage : D12
-AccessGuard ..> IIdentity : D13
+AccessGuard -- IdentityOut : <<delegate>>
+IdentityOut ..> IIdentity : D13
+
+note right of AccessGuard
+  authorize(session, librarian) з ЛР3.
+  Перевірка сесії та ролі через IIdentity.
+end note
 
 note right of UI
   Після успішної видачі:
