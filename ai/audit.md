@@ -52,3 +52,32 @@ LoanController відповідав за видачу, хоча API в ЛР5 в�
 | D11 | LoanService → ILibraryData | DataAccess | ЛР3, S-01, S-07; ЛР4, транзакція видачі |
 | D12 | DataAccess → IStorage | LibraryDB | ЛР1, C1-C5; ЛР4, операції з БД |
 | D13 | AccessGuard → IIdentity | IdentityProvider | ЛР2, FR-01, FR-15; ЛР3, S-08; зовнішня інтеграція обрана в ЛР5 |
+
+## Трасування компонентів
+
+| Компонент | Зв'язок з попередніми роботами |
+|---|---|
+| UI | ЛР2, усі UC; ЛР3, форма видачі |
+| Library API | ЛР3, LoanController та submitLoan |
+| AccessGuard | ЛР2, FR-01, FR-15; ЛР3, authorize |
+| CatalogService | ЛР1, Book, Author, Copy; ЛР2, UC-01, UC-02, UC-09, UC-10 |
+| MemberService | ЛР1, Member; ЛР2, UC-03, UC-04 |
+| LoanService | ЛР1, Loan; ЛР2, UC-05, UC-06, UC-07, UC-08 |
+| Data Access | ЛР3, операції з БД; ЛР4, транзакція |
+| LibraryDB | ЛР1, ER-модель; ЛР3, LibraryDB |
+| Identity Provider | ЛР2, вимоги до сесії; рішення ЛР5 |
+
+## Трасування сценаріїв
+
+| Сценарій | Вимоги | Компоненти та результат |
+|---|---|---|
+| S-01 | FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08 | LoanService створює Loan |
+| S-02 | FR-13 | LoanService створює нову Loan без зміни історії |
+| S-03 | FR-04, FR-09, FR-12 | LoanService повертає відмову 409 |
+| S-04 | FR-05, FR-09, FR-16 | LoanService повертає відмову 422 |
+| S-05 | FR-02, FR-09, FR-10 | Data Access не знаходить Member |
+| S-06 | FR-03, FR-09, FR-11 | Data Access не знаходить Copy |
+| S-07 | FR-14 | Data Access та LibraryDB блокують Copy |
+| S-08 | FR-01, FR-09, FR-15 | AccessGuard відхиляє запит |
+
+У ЛР5 залишив сутності та правила з ЛР1 і ЛР2. Взаємодію компонентів побудовано на ЛР3, а порядок виконання транзакції взято з ЛР4.
