@@ -85,6 +85,15 @@ note right of DataAccess
   rollbackTx(tx)
 end note
 
+note right of HttpIn
+  HTTPS, TLS 1.2+
+  NFR-03
+end note
+
+note right of IdentityOut
+  HTTPS, TLS 1.2+
+end note
+
 legend bottom
   Коло - provided зовнішнього контракту
   Пунктирна стрілка - required або use конкретного компонента
