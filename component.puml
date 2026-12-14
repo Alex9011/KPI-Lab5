@@ -30,11 +30,9 @@ rectangle "Бібліотечна система" as System {
     component "MemberService" as MemberService
     component "LoanService" as LoanService
 
-    interface "ILibraryData" as ILibraryData
+
     component "Data Access" as DataAccess
   }
-
-  interface "IStorage" as IStorage
   database "LibraryDB\nBook, Author, Copy,\nMember, Loan" as LibraryDB
 }
 
@@ -45,8 +43,6 @@ IAuthorization -- AccessGuard
 ICatalog -- CatalogService
 IMembers -- MemberService
 ILoans -- LoanService
-ILibraryData -- DataAccess
-IStorage -- LibraryDB
 IIdentity -- IdentityProvider
 
 Reader ..> IUserUI : D01
@@ -57,10 +53,10 @@ API ..> IAuthorization : D05
 API ..> ICatalog : D06
 API ..> IMembers : D07
 API ..> ILoans : D08
-CatalogService ..> ILibraryData : D09
-MemberService ..> ILibraryData : D10
-LoanService ..> ILibraryData : D11
-DataAccess ..> IStorage : D12
+CatalogService ..> DataAccess : D09\nILibraryData
+MemberService ..> DataAccess : D10\nILibraryData
+LoanService ..> DataAccess : D11\nILibraryData
+DataAccess ..> LibraryDB : D12\nIStorage
 AccessGuard -- IdentityOut : <<delegate>>
 IdentityOut ..> IIdentity : D13
 
@@ -73,6 +69,12 @@ note right of UI
   Після успішної видачі:
   підтвердження та оновлення
   доступності через ILibraryAPI.
+end note
+
+note bottom of LoanService
+  UC-05: одна транзакція tx.
+  Звернення до LibraryDB з ЛР3
+  виконуються через Data Access.
 end note
 
 legend bottom
