@@ -76,6 +76,15 @@ note right of UI
   доступності через ILibraryAPI.
 end note
 
+note right of DataAccess
+  beginTx()
+  lockCopy(tx, copyId)
+  findOpenLoan(tx, copyId)
+  insertLoan(tx, loan)
+  commitTx(tx)
+  rollbackTx(tx)
+end note
+
 legend bottom
   Коло - provided зовнішнього контракту
   Пунктирна стрілка - required або use конкретного компонента

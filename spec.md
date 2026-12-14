@@ -17,7 +17,7 @@
 
 До системи входять UI, Backend та LibraryDB. За межею системи знаходяться читач, бібліотекар, каталогізатор та Identity Provider.
 
-Identity Provider потрібний для перевірки сесії і ролі користувача. Оплати, SMS та email-розсилки не додаємо, бо таких вимог не було в попередніх роботах.
+Identity Provider перевіряє сесію та надає інформацію про роль користувача. Оплати, SMS та email-розсилки не додаємо, бо таких вимог не було в попередніх роботах.
 
 ## Компоненти
 У ЛР3 взаємодія з БД була показана спрощено. У ЛР5 я додав Data Access, щоб відокремити бізнес-логіку від роботи з базою даних. LoanService керує транзакцією, а Data Access виконує операції з БД.
@@ -44,7 +44,7 @@ Identity Provider потрібний для перевірки сесії і р�
 | ICatalog | CatalogService | API | Робота з каталогом книг |
 | IMembers | MemberService | API | Робота з читачами |
 | ILoans | LoanService | API | Видача, повернення та історія |
-| ILibraryData | Data Access | CatalogService, MemberService, LoanService | Робота з даними та транзакціями |
+| ILibraryData | Data Access | CatalogService, MemberService, LoanService | Читання, запис, блокування та транзакції |
 | IStorage | LibraryDB | Data Access | Збереження та читання даних |
 | IIdentity | Identity Provider | AccessGuard | Перевірка сесії та отримання ролі |
 
@@ -92,6 +92,7 @@ LoanService керує транзакцією, а Data Access виконує о�
 - На діаграмі є два порти, HTTP in та Identity out.
 - Усі залежності D01-D13 мають трасування до ЛР1-ЛР4.
 - Identity Provider перевіряє сесію, а AccessGuard приймає рішення щодо доступу до операції.
+- Data Access підтримує блокування Copy, перевірку відкритої Loan, запис та завершення транзакції.
 
 ## Результат
 
