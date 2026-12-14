@@ -1,8 +1,9 @@
 @startuml
-title Бібліотечна система — компонентна модель
+title Бібліотечна система - компонентна модель
 skinparam componentStyle uml2
 skinparam shadowing false
 skinparam defaultFontName "DejaVu Sans"
+top to bottom direction
 
 actor "Читач" as Reader
 actor "Бібліотекар" as Librarian
@@ -12,63 +13,54 @@ component "Identity Provider" as IdentityProvider <<external>>
 interface "IIdentity" as IIdentity
 
 rectangle "Бібліотечна система" as System {
-  interface "IUserUI" as IUserUI
   component "UI\nКаталог, форми працівників" as UI
   interface "ILibraryAPI" as ILibraryAPI
 
   component "Backend (один застосунок)" as Backend {
     portin "HTTP in" as HttpIn
     portout "Identity out" as IdentityOut
-    component "API / LoanController" as API
-    interface "IAuthorization" as IAuthorization
-    interface "ICatalog" as ICatalog
-    interface "IMembers" as IMembers
-    interface "ILoans" as ILoans
 
-    component "AccessGuard" as AccessGuard
-    component "CatalogService" as CatalogService
-    component "MemberService" as MemberService
-    component "LoanService" as LoanService
+    package "1. API" as ApiLayer {
+      component "Library API\nLoanController (UC-05)" as API
+      component "AccessGuard" as AccessGuard
+    }
 
+    package "2. Сервіси" as ServiceLayer {
+      component "CatalogService" as CatalogService
+      component "MemberService" as MemberService
+      component "LoanService" as LoanService
+    }
 
-    component "Data Access" as DataAccess
+    package "3. Data Access" as DataLayer {
+      component "Data Access" as DataAccess
+    }
   }
+
   database "LibraryDB\nBook, Author, Copy,\nMember, Loan" as LibraryDB
 }
 
-IUserUI -- UI
 ILibraryAPI -- HttpIn
-HttpIn -- API : <<delegate>>
-IAuthorization -- AccessGuard
-ICatalog -- CatalogService
-IMembers -- MemberService
-ILoans -- LoanService
 IIdentity -- IdentityProvider
+HttpIn -- API : <<delegate>>
+AccessGuard -- IdentityOut : <<delegate>>
 
-Reader ..> IUserUI : D01
-Librarian ..> IUserUI : D02
-Cataloger ..> IUserUI : D03
+Reader ..> UI : D01\nIUserUI
+Librarian ..> UI : D02\nIUserUI
+Cataloger ..> UI : D03\nIUserUI
 UI ..> ILibraryAPI : D04
-API ..> IAuthorization : D05
-API ..> ICatalog : D06
-API ..> IMembers : D07
-API ..> ILoans : D08
+API ..> AccessGuard : D05\nIAuthorization
+API ..> CatalogService : D06\nICatalog
+API ..> MemberService : D07\nIMembers
+API ..> LoanService : D08\nILoans
 CatalogService ..> DataAccess : D09\nILibraryData
 MemberService ..> DataAccess : D10\nILibraryData
 LoanService ..> DataAccess : D11\nILibraryData
 DataAccess ..> LibraryDB : D12\nIStorage
-AccessGuard -- IdentityOut : <<delegate>>
 IdentityOut ..> IIdentity : D13
 
 note right of AccessGuard
   authorize(session, librarian) з ЛР3.
   Перевірка сесії та ролі через IIdentity.
-end note
-
-note right of UI
-  Після успішної видачі:
-  підтвердження та оновлення
-  доступності через ILibraryAPI.
 end note
 
 note bottom of LoanService
@@ -77,9 +69,16 @@ note bottom of LoanService
   виконуються через Data Access.
 end note
 
+note right of UI
+  Після успішної видачі:
+  підтвердження та оновлення
+  доступності через ILibraryAPI.
+end note
+
 legend bottom
-  Суцільна лінія: provided (компонент надає інтерфейс)
-  Пунктирна стрілка: required (залежність від інтерфейсу)
-  D01–D13: трасування в ai/audit.md
+  Коло - provided зовнішнього контракту
+  Пунктирна стрілка - required або use конкретного компонента
+  <<delegate>> - з'єднання порту з відповідальним компонентом
+  D01-D13: трасування в ai/audit.md
 endlegend
 @enduml
