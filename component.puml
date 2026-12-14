@@ -59,8 +59,9 @@ DataAccess ..> LibraryDB : D12\nIStorage
 IdentityOut ..> IIdentity : D13
 
 note right of AccessGuard
-  authorize(session, librarian) з ЛР3.
-  Перевірка сесії та ролі через IIdentity.
+  Identity Provider перевіряє сесію.
+  AccessGuard перевіряє права доступу.
+  Без потрібної ролі запит відхиляється.
 end note
 
 note bottom of LoanService

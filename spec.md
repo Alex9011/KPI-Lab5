@@ -32,7 +32,7 @@ Identity Provider потрібний для перевірки сесії і р�
 - LibraryDB - зберігання даних.
 
 Обрав шарову архітектуру з одним Backend та однією БД. API приймає запити, сервіси виконують бізнес-логіку, а Data Access працює з даними.
-Обрано один модульний Backend та одну БД. Так простіше працювати з транзакціями. Сервіси звертаються до БД через Data Access.
+
 
 ## Інтерфейси
 
@@ -40,13 +40,13 @@ Identity Provider потрібний для перевірки сесії і р�
 |---|---|---|---|
 | IUserUI | UI | Користувачі | Робота з каталогом та формами |
 | ILibraryAPI | API | UI | Передача запитів до Backend |
-| IAuthorization | AccessGuard | API | Перевірка прав доступу |
+| IAuthorization | AccessGuard | API | Перевірка прав користувача |
 | ICatalog | CatalogService | API | Робота з каталогом книг |
 | IMembers | MemberService | API | Робота з читачами |
 | ILoans | LoanService | API | Видача, повернення та історія |
 | ILibraryData | Data Access | CatalogService, MemberService, LoanService | Робота з даними та транзакціями |
 | IStorage | LibraryDB | Data Access | Збереження та читання даних |
-| IIdentity | Identity Provider | AccessGuard | Перевірка сесії та ролі |
+| IIdentity | Identity Provider | AccessGuard | Перевірка сесії та отримання ролі |
 
 Provided-інтерфейси ILibraryAPI та IIdentity показані колами. Внутрішні компоненти пов'язані пунктирними залежностями. Порти з'єднуються з відповідальними компонентами.
 
@@ -90,7 +90,8 @@ LoanService керує транзакцією, а Data Access виконує о�
 - Є діаграма, її рендер та аудит.
 - Backend розділено на три пакети: API, Сервіси та Data Access.
 - На діаграмі є два порти, HTTP in та Identity out.
-- Усі 13 залежностей мають трасування.
+- Усі залежності D01-D13 мають трасування до ЛР1-ЛР4.
+- Identity Provider перевіряє сесію, а AccessGuard приймає рішення щодо доступу до операції.
 
 ## Результат
 
