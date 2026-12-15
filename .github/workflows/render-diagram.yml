@@ -45,6 +45,7 @@ jobs:
           java -jar /tmp/plantuml.jar -charset UTF-8 -tpng -o render component.puml
           python3 ai/check.py --record-render "PlantUML 1.2026.10"
           python3 ai/check.py
+          python3 -m unittest discover -s ai/tests -v
       - name: Commit official renders
         run: |
           git config user.name "github-actions[bot]"
@@ -81,3 +82,4 @@ jobs:
           mkdir -p /tmp/lab5-render
           java -jar /tmp/plantuml.jar -charset UTF-8 -tsvg -o /tmp/lab5-render component.puml
           python3 ai/check.py --compare-svg /tmp/lab5-render/component.svg
+          python3 -m unittest discover -s ai/tests -v
